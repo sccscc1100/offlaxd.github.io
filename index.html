@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>off la</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap');
+
+  :root {
+    --bg-color: #ffe6ea;
+    --card-bg: #ffffff;
+    --primary: #ff8fab;
+    --secondary: #fb6f92;
+    --text: #595959;
+    --track: #fce1e4;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', 'Microsoft JhengHei', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* 浮動雲朵背景 */
+  .cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+    animation: floatCloud linear infinite;
+    z-index: 0;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .c1 { width: 100px; height: 30px; top: 10%; left: -100px; animation-duration: 25s; }
+  .c1::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+  .c1::after { width: 40px; height: 40px; top: -10px; left: 50px; }
+  
+  .c2 { width: 150px; height: 40px; top: 40%; left: -150px; animation-duration: 35s; animation-delay: 5s; }
+  .c2::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+  .c2::after { width: 60px; height: 60px; top: -20px; left: 70px; }
+
+  @keyframes floatCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(120vw); }
+  }
+
+  /* 主卡片設計 */
+  .container {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 500px;
+    padding: 40px 30px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(251, 111, 146, 0.2);
+    text-align: center;
+    z-index: 10;
+    position: relative;
+  }
+
+  h1 {
+    color: var(--secondary);
+    margin-top: 0;
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  /* 倒數進度條 */
+  .progress-wrapper {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    background: var(--track);
+    border-radius: 20px;
+    margin: 40px 0;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.05);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(45deg, var(--primary) 25%, var(--secondary) 25%, var(--secondary) 50%, var(--primary) 50%, var(--primary) 75%, var(--secondary) 75%, var(--secondary) 100%);
+    background-size: 20px 20px;
+    border-radius: 20px;
+    transition: width 1s linear;
+    animation: moveStripes 1s linear infinite;
+  }
+
+  @keyframes moveStripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 20px 0; }
+  }
+
+  /* 跑步角色 */
+  .character {
+    position: absolute;
+    top: -35px;
+    left: 0%;
+    font-size: 40px;
+    transform: translateX(-50%);
+    transition: left 1s linear;
+    animation: bounce 0.5s alternate infinite ease-in-out;
+  }
+
+  /* 終點標誌 */
+  .finish-line {
+    position: absolute;
+    right: -10px;
+    top: -25px;
+    font-size: 30px;
+  }
+
+  @keyframes bounce {
+    0% { transform: translate(-50%, 0); }
+    100% { transform: translate(-50%, -10px); }
+  }
+
+  /* 時間文字 */
+  .time-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text);
+    margin-top: 10px;
+    background: #fff0f3;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 2px dashed var(--primary);
+  }
+
+  .time-text span {
+    color: var(--secondary);
+    font-size: 24px;
+    margin: 0 2px;
+  }
+
+  /* 下班慶祝動畫 */
+  .celebration {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .party-emoji {
+    font-size: 80px;
+    animation: jump 1s infinite alternate cubic-bezier(0.5, 0.05, 1, 0.5);
+  }
+
+  @keyframes jump {
+    0% { transform: translateY(0) scale(1.1); }
+    100% { transform: translateY(-30px) scale(0.9); }
+  }
+
+  .celebration h2 {
+    color: #ff0a54;
+    font-size: 32px;
+    margin: 20px 0;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  /* 右上角設定按鈕 */
+  .settings-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+    transition: transform 0.3s;
+  }
+  .settings-btn:hover {
+    transform: rotate(90deg);
+  }
+
+  /* 設定彈窗 */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+  }
+  .modal {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  .modal h3 { margin-top: 0; color: var(--secondary); }
+  .input-group {
+    margin: 15px 0;
+    text-align: left;
+  }
+  .input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--track);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  .save-btn {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: background 0.3s;
+  }
+  .save-btn:hover { background: #ff0a54; }
+
+</style>
+</head>
+<body>
+
+  <!-- 背景雲朵 -->
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+
+  <!-- 設定按鈕 -->
+  <button class="settings-btn" id="openSettings" title="設定時間">⚙️</button>
+
+  <div class="container" id="mainCard">
+    <!-- 倒數主畫面 -->
+    <div id="countdownView">
+      <h1>✨ 距離下班還有多遠 ✨</h1>
+      
+      <div class="progress-wrapper">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="character" id="character">🏃‍♂️</div>
+        <div class="finish-line">🏠</div>
+      </div>
+
+      <div class="time-text" id="timeText">
+        計算中... 🐾
+      </div>
+    </div>
+
+    <!-- 慶祝下班畫面 -->
+    <div class="celebration" id="celebrationView">
+      <div class="party-emoji">🥳</div>
+      <h2>恭喜下班！辛苦了！</h2>
+      <p>快快樂樂回家去 🚀</p>
+    </div>
+  </div>
+
+  <!-- 設定時間彈窗 -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h3>⏰ 設定上下班時間</h3>
+      <div class="input-group">
+        <label>上班時間</label>
+        <input type="time" id="startTimeInput" value="09:00">
+      </div>
+      <div class="input-group">
+        <label>下班時間</label>
+        <input type="time" id="endTimeInput" value="18:00">
+      </div>
+      <button class="save-btn" id="saveBtn">儲存</button>
+    </div>
+  </div>
+
+  <script>
+    // 預設時間
+    let workStart = "09:00";
+    let workEnd = "18:00";
+
+    const progressFill = document.getElementById('progressFill');
+    const character = document.getElementById('character');
+    const timeText = document.getElementById('timeText');
+    const countdownView = document.getElementById('countdownView');
+    const celebrationView = document.getElementById('celebrationView');
+    
+    const settingsModal = document.getElementById('settingsModal');
+    const openSettings = document.getElementById('openSettings');
+    const saveBtn = document.getElementById('saveBtn');
+    const startTimeInput = document.getElementById('startTimeInput');
+    const endTimeInput = document.getElementById('endTimeInput');
+
+    // 打開設定
+    openSettings.addEventListener('click', () => {
+      startTimeInput.value = workStart;
+      endTimeInput.value = workEnd;
+      settingsModal.style.display = 'flex';
+    });
+
+    // 儲存設定
+    saveBtn.addEventListener('click', () => {
+      workStart = startTimeInput.value;
+      workEnd = endTimeInput.value;
+      settingsModal.style.display = 'none';
+      updateTimer(); // 立即更新
+    });
+
+    // 點擊背景關閉彈窗
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) {
+        settingsModal.style.display = 'none';
+      }
+    });
+
+    // 取得當天的指定時間 Date 物件
+    function getTimeObject(timeString) {
+      const [hours, minutes] = timeString.split(':');
+      const date = new Date();
+      date.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
+      return date;
+    }
+
+    function updateTimer() {
+      const now = new Date();
+      const start = getTimeObject(workStart);
+      const end = getTimeObject(workEnd);
+
+      // 若跨日處理（簡單起見假設結束時間大於開始時間）
+      if (end < start) {
+        end.setDate(end.getDate() + 1);
+      }
+
+      // 判斷狀態
+      if (now < start) {
+        // 還沒上班
+        countdownView.style.display = 'block';
+        celebrationView.style.display = 'none';
+        progressFill.style.width = '0%';
+        character.style.left = '0%';
+        character.innerText = '😴';
+        timeText.innerHTML = `還沒上班呢，多睡一會吧 💤`;
+      } 
+      else if (now >= end) {
+        // 下班了
+        countdownView.style.display = 'none';
+        celebrationView.style.display = 'flex';
+      } 
+      else {
+        // 上班中
+        countdownView.style.display = 'block';
+        celebrationView.style.display = 'none';
+        
+        character.innerText = '🏃‍♂️💨';
+
+        const totalDuration = end - start;
+        const elapsed = now - start;
+        let percentage = (elapsed / totalDuration) * 100;
+        percentage = Math.max(0, Math.min(percentage, 100));
+        
+        progressFill.style.width = `${percentage}%`;
+        character.style.left = `${percentage}%`;
+
+        // 計算剩餘時間
+        const remaining = end - now;
+        const hours = Math.floor(remaining / (1000 * 60 * 60));
+        const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+        timeText.innerHTML = `距離自由還有 <span>${hours}</span> 時 <span>${minutes}</span> 分 <span>${seconds}</span> 秒 🎈`;
+      }
+    }
+
+    // 初始化與每秒更新
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
